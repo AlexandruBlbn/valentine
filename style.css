@@ -1,0 +1,312 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+    overflow: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Background hearts */
+.hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.hearts-bg::before {
+    content: "💕 💖 💗 💓 💝 💕 💖 💗 💓 💝";
+    position: absolute;
+    font-size: 30px;
+    animation: float-hearts 20s linear infinite;
+    opacity: 0.3;
+    white-space: nowrap;
+}
+
+@keyframes float-hearts {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100vh) rotate(360deg); }
+}
+
+/* Card styling */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    padding: 40px 50px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(255, 105, 135, 0.4);
+    position: relative;
+    z-index: 10;
+    max-width: 500px;
+    animation: pulse-card 2s ease-in-out infinite;
+}
+
+@keyframes pulse-card {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.bear-gif {
+    width: 150px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #e84a5f;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(232, 74, 95, 0.2);
+}
+
+.subtitle {
+    color: #ff6b6b;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    min-height: 60px;
+    position: relative;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.yes-btn {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+    color: white;
+    box-shadow: 0 5px 20px rgba(238, 90, 90, 0.4);
+}
+
+.yes-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(238, 90, 90, 0.6);
+}
+
+.no-btn {
+    background: linear-gradient(135deg, #a8a8a8, #888888);
+    color: white;
+    box-shadow: 0 5px 20px rgba(136, 136, 136, 0.3);
+    position: relative;
+}
+
+.no-btn:hover {
+    background: linear-gradient(135deg, #888888, #666666);
+}
+
+.no-btn.running-away {
+    position: fixed;
+    transition: all 0.2s ease;
+    z-index: 1000;
+}
+
+.attempts-text {
+    margin-top: 20px;
+    color: #e84a5f;
+    font-size: 0.9rem;
+    min-height: 25px;
+    font-style: italic;
+}
+
+/* Growing Yes button */
+.yes-btn.growing {
+    animation: grow-button 0.3s forwards;
+}
+
+@keyframes grow-button {
+    to { transform: scale(1.2); }
+}
+
+/* Success Screen */
+.celebration {
+    text-align: center;
+    position: relative;
+}
+
+.success-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    padding: 50px 60px;
+    box-shadow: 0 20px 60px rgba(255, 105, 135, 0.5);
+    animation: success-bounce 0.5s ease-out;
+    position: relative;
+    z-index: 10;
+}
+
+@keyframes success-bounce {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.success-card h1 {
+    font-size: 3rem;
+    color: #e84a5f;
+    margin-bottom: 20px;
+}
+
+.success-gif {
+    width: 200px;
+    height: auto;
+    margin: 20px 0;
+}
+
+.success-card h2 {
+    color: #ff6b6b;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.love-message {
+    color: #e84a5f;
+    font-size: 1.3rem;
+    margin-top: 10px;
+}
+
+/* Floating hearts animation */
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.floating-hearts span {
+    position: absolute;
+    font-size: 2rem;
+    animation: float-up 3s ease-in-out infinite;
+}
+
+.floating-hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.floating-hearts span:nth-child(2) { left: 20%; animation-delay: 0.5s; }
+.floating-hearts span:nth-child(3) { left: 35%; animation-delay: 1s; }
+.floating-hearts span:nth-child(4) { left: 50%; animation-delay: 1.5s; }
+.floating-hearts span:nth-child(5) { left: 65%; animation-delay: 2s; }
+.floating-hearts span:nth-child(6) { left: 75%; animation-delay: 0.3s; }
+.floating-hearts span:nth-child(7) { left: 85%; animation-delay: 0.8s; }
+.floating-hearts span:nth-child(8) { left: 5%; animation-delay: 1.3s; }
+.floating-hearts span:nth-child(9) { left: 45%; animation-delay: 1.8s; }
+.floating-hearts span:nth-child(10) { left: 90%; animation-delay: 2.3s; }
+
+@keyframes float-up {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-100px) rotate(180deg);
+        opacity: 0.5;
+    }
+}
+
+/* Hearts rain effect */
+.hearts-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.heart-drop {
+    position: absolute;
+    top: -50px;
+    animation: fall-down 4s linear forwards;
+    font-size: 2rem;
+}
+
+@keyframes fall-down {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Confetti effect */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: confetti-fall 3s linear forwards;
+    z-index: 100;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(0) rotateZ(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotateZ(720deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .card {
+        padding: 30px 25px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+    
+    .success-card {
+        padding: 30px 25px;
+    }
+    
+    .success-card h1 {
+        font-size: 2rem;
+    }
+}
