@@ -180,10 +180,15 @@ h1 {
     margin-bottom: 20px;
 }
 
-.success-gif {
-    width: 200px;
-    height: auto;
+.success-bear {
+    font-size: 100px;
     margin: 20px 0;
+    animation: bounce-bear 1s ease-in-out infinite;
+}
+
+@keyframes bounce-bear {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2) rotate(10deg); }
 }
 
 .success-card h2 {
